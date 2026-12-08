@@ -15,6 +15,8 @@ interface Props {
   type?: 'website' | 'article';
   /** Structured data (schema.org) to embed as JSON-LD. */
   jsonLd?: Record<string, unknown>;
+  /** Keep this page out of search results, e.g. the 404 page. */
+  noindex?: boolean;
 }
 
 const {
@@ -23,6 +25,7 @@ const {
   lang = 'zh-Hans',
   type = 'website',
   jsonLd,
+  noindex = false,
 } = Astro.props;
 
 const fullTitle = title
@@ -39,7 +42,7 @@ const ogLocale: Record<Lang, string> = { 'zh-Hans': 'zh_CN', 'zh-Hant': 'zh_TW',
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="color-scheme" content="light dark" />
@@ -49,7 +52,7 @@ const ogLocale: Record<Lang, string> = { 'zh-Hans': 'zh_CN', 'zh-Hant': 'zh_TW',
     <meta property="og:site_name" content={`${site.name.zh} ${site.name.en}`} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:locale" content={ogLocale[lang]} />
     {
       Object.entries(ogLocale)
