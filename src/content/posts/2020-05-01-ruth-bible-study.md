@@ -9,7 +9,7 @@ videos:
     title: 路得记查经（第一部分）
 ---
 
-2020 年上半年，Faith Evangelical Free Church（FEFC）的 Pastor Anton Van Straaten 带领路得记查经。上面是第一部分的录像，Pastor Anton 讲得比较慢，中间也有问答。其余录像可以在这个 [YouTube 频道](https://www.youtube.com/channel/UCwpBi59fTdbYO5Mst7yBskQ/videos)找到。
+Faith Evangelical Free Church（FEFC）的 Pastor Anton Van Straaten 带领了路得记查经，2020 年 5 月 1 日 FEFC 把全部查经资料发给了查经班。上面是第一部分的录像，Pastor Anton 讲得比较慢，中间也有问答。更多录像请看这个 [YouTube 频道](https://www.youtube.com/channel/UCwpBi59fTdbYO5Mst7yBskQ/videos)。
 
 各章学习资料（英文 PDF）：
 
