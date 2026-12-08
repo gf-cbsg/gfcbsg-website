@@ -935,10 +935,14 @@ html:has(.lightbox:target) {
 
 .prose img {
   display: block;
-  width: auto;
+  /* No width here: the img's width and height attributes reserve its space
+     before it loads, so the page doesn't jump. */
   max-width: 100%;
   max-height: 36rem;
   height: auto;
+  /* A very tall photo shrinks to max-height instead of being squashed. */
+  object-fit: contain;
+  object-position: left;
   margin-block: 1.25rem;
   border-radius: var(--radius);
 }
