@@ -37,7 +37,7 @@ const description =
     {post.data.photos.length > 0 && <PhotoGallery photos={post.data.photos} />}
     {
       post.data.missing_attachment && (
-        <aside class="note">
+        <div class="note" role="note">
           <p>
             <span lang="zh-Hans">原帖附有 Google Drive 文件夹，目前已无法公开访问。</span>{' '}
             <span lang="en">
@@ -45,7 +45,7 @@ const description =
               available.
             </span>
           </p>
-        </aside>
+        </div>
       )
     }
   </article>
