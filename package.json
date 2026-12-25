@@ -13,7 +13,8 @@
     "preview": "astro preview",
     "new-post": "node scripts/new-post.mjs",
     "photos": "node scripts/clean-photos.mjs",
-    "check": "node scripts/clean-photos.mjs && astro build"
+    "check": "node scripts/clean-photos.mjs && astro build && node scripts/check-links.mjs",
+    "check-links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.4",

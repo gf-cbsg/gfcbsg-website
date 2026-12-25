@@ -77,9 +77,9 @@ If you use TextEdit on a Mac, choose **Format → Make Plain Text** first, and t
 npm run check
 ```
 
-它会先处理照片（删除定位信息、转正方向、缩小太大的照片），再试着生成整个网站。最后出现 `Complete!` 就说明没问题。如果出错，信息里会写明是哪个文件、哪一项，见下面的 [Common errors](#common-errors)。
+它会先处理照片（删除定位信息、转正方向、缩小太大的照片），再试着生成整个网站，并检查站内链接。最后出现 `Complete!` 就说明没问题。如果出错，信息里会写明是哪个文件、哪一项，见下面的 [Common errors](#common-errors)。
 
-This cleans the photos (removes location data, turns them the right way up, shrinks very large ones), then builds the whole site. If it ends with `Complete!`, everything is fine. If not, the message names the file and the problem; see [Common errors](#common-errors).
+This cleans the photos (removes location data, turns them the right way up, shrinks very large ones), builds the whole site, and checks every link within the site. If it ends with `Complete!`, everything is fine. If not, the message names the file and the problem; see [Common errors](#common-errors).
 
 想先在自己电脑上看看效果，可以运行 `npm run dev`，打开 http://localhost:4321/posts/2026-12-20-christmas-potluck/ ，看完按 Ctrl+C 停止。
 
@@ -112,6 +112,7 @@ About two minutes later the post is live: on the Home page under "Latest posts",
 | `Could not find requested image` | 照片没放进 `src/assets/posts/`，或者 `src:` 里的文件名和照片文件名不一样（大小写也要一样）。· The photo isn't in `src/assets/posts/`, or the name after `src:` doesn't match the file exactly, including capital letters. |
 | `alt: Required` | 每张照片都要写 `alt`。· Every photo needs an `alt` line. |
 | `Convert this HEIC photo to JPG first` | 把 iPhone 的 HEIC 照片转成 JPG，再删掉 HEIC 文件。· Convert the iPhone HEIC photo to JPG and delete the HEIC file. |
+| `Broken links` | 文中链接到本站的地址写错了，或者链接到不存在的 `#` 小节。信息里有出错的页面和链接。· A link to another page of the site is mistyped, or points to a `#section` that doesn't exist. The message names the page and the link. |
 | `Cannot find package`, `command not found` | 网站用到的软件有更新：运行 `npm ci`，再运行一次 `npm run check`。· The site's tools were updated: run `npm ci`, then `npm run check` again. |
 
 改好后再运行一次 `npm run check`。· Fix it and run `npm run check` again.
@@ -336,7 +337,8 @@ Then open http://localhost:4321. The page reloads when you save a file. Press `C
 | `nvm use` | Switches to the Node version in `.nvmrc`. Without nvm, install Node 22.22.0 another way (for example `brew install node@22` on a Mac). |
 | `npm ci` | Installs the exact dependency versions from `package-lock.json`. Run it again after pulling changes. |
 | `npm run new-post -- 2026-12-20-name` | Creates a new post from `src/content/posts/_template.md`, with the date filled in. See [Publish a post](#publish-a-post). |
-| `npm run check` | Cleans the photos in `src/assets/posts/` (`npm run photos`), then builds the site. Run this before pushing to `main`. |
+| `npm run check` | Cleans the photos in `src/assets/posts/` (`npm run photos`), builds the site, then checks its links (`npm run check-links`). Run this before pushing to `main`. |
+| `npm run check-links` | Checks every link within the built site (pages, files and `#` sections) in `dist/`. Links to other websites aren't checked. |
 | `npm run photos` | Only cleans the photos: removes hidden metadata such as GPS location, turns them the right way up, and shrinks any longer than 2400 pixels. Photos that are already clean are left alone. |
 | `npm run dev` | Runs the site locally at http://localhost:4321 and updates it as you edit. |
 | `npm run build` | Builds the production site into `dist/`. This is what Cloudflare runs. |
